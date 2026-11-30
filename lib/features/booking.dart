@@ -49,12 +49,12 @@ class BookingBody extends StatelessWidget {
             child: Card(
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(22),
-                side: BorderSide(color: st.picked.contains(s) ? gold : brandWine.withOpacity(.14), width: st.picked.contains(s) ? 1.6 : 1),
+                side: BorderSide(color: st.picked.contains(s) ? gold : brandWine.withValues(alpha: .14), width: st.picked.contains(s) ? 1.6 : 1),
               ),
               child: SwitchListTile(
                 value: st.picked.contains(s),
                 onChanged: (_) => st.toggle(s),
-                activeColor: brandWine,
+                activeThumbColor: brandWine,
                 secondary: const CircleAvatar(backgroundColor: cream, foregroundColor: brandWine, child: Icon(Icons.spa, size: 20)),
                 title: Text(s.name, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
                 subtitle: Text('${s.desc} · ${fa(s.minutes)} دقیقه · ${faPrice(s.price)}', style: const TextStyle(fontSize: 11.5)),
@@ -104,7 +104,7 @@ class BookingBody extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: sel ? brandWine : paper,
                     borderRadius: BorderRadius.circular(18),
-                    border: Border.all(color: sel ? brandWine : brandWine.withOpacity(.14)),
+                    border: Border.all(color: sel ? brandWine : brandWine.withValues(alpha: .14)),
                   ),
                   child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                     Text(i == 0 ? 'امروز' : i == 1 ? 'فردا' : name, style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700, color: sel ? goldLight : inkSoft)),
@@ -127,12 +127,12 @@ class BookingBody extends StatelessWidget {
                   onPressed: s.busy ? null : () => st.pickSlot(s.time),
                   style: OutlinedButton.styleFrom(
                     padding: EdgeInsets.zero,
-                    side: BorderSide(color: st.slot == s.time ? gold : brandWine.withOpacity(.14), width: st.slot == s.time ? 1.8 : 1),
+                    side: BorderSide(color: st.slot == s.time ? gold : brandWine.withValues(alpha: .14), width: st.slot == s.time ? 1.8 : 1),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                    backgroundColor: s.busy ? cream.withOpacity(.5) : (st.slot == s.time ? const Color(0xFFF9EFDC) : paper),
+                    backgroundColor: s.busy ? cream.withValues(alpha: .5) : (st.slot == s.time ? const Color(0xFFF9EFDC) : paper),
                     foregroundColor: brandWine,
                   ),
-                  child: Text(fa(int.parse(s.time.substring(0, 2))) + ':۰۰', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: s.busy ? Colors.black26 : null)),
+                  child: Text('${fa(int.parse(s.time.substring(0, 2)))}:۰۰', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: s.busy ? Colors.black26 : null)),
                 ),
             ],
           ),
@@ -179,7 +179,7 @@ class BookingBody extends StatelessWidget {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
         title: const Text('رزرو شما ثبت شد 🎉', style: TextStyle(color: brandWine, fontWeight: FontWeight.w900, fontSize: 18)),
         content: Text(
-          '${st.svc(b.serviceIds.split('+').first)!.name}${b.serviceIds.contains('+') ? ' + سرویس‌های دیگر' : ''}\n'
+          '${st.svc(b.serviceIds.split('+').first).name}${b.serviceIds.contains('+') ? ' + سرویس‌های دیگر' : ''}\n'
           'هنرمند: ${st.arts(b.artistId)?.name ?? 'سالن'}\n${b.dayLabel} · ساعت ${b.time}\n'
           'پرداخت: ${faPrice(b.price)} — پیامک تأیید ارسال شد.',
           style: const TextStyle(height: 2, fontSize: 13),

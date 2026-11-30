@@ -6,7 +6,6 @@ import '../core/models.dart';
 import 'booking.dart';
 import 'marketplace.dart';
 import 'chat_sheet.dart';
-import 'journey.dart';
 
 /// پوسته اپ مشتری + ناوبری پایین. همه‌چیز همین‌جا config می‌شود تا
 /// وایت‌لیبل (نام برند، رنگ، شماره) فقط با dart-define عوض شود.
@@ -35,7 +34,7 @@ class _ClientShellState extends State<ClientShell> {
       bottomNavigationBar: NavigationBar(
         selectedIndex: tab,
         height: 74,
-        indicatorColor: brandWine.withOpacity(.1),
+        indicatorColor: brandWine.withValues(alpha: .1),
         labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
         onDestinationSelected: (i) {
           if (i == 2 || i == 4) {

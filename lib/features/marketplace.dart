@@ -53,7 +53,7 @@ class _MarketBodyState extends State<_MarketBody> {
       Container(
         margin: const EdgeInsets.symmetric(horizontal: 18),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-        decoration: BoxDecoration(color: const Color(0xFFF9EFDC), borderRadius: BorderRadius.circular(14), border: Border.all(color: gold.withOpacity(.5))),
+        decoration: BoxDecoration(color: const Color(0xFFF9EFDC), borderRadius: BorderRadius.circular(14), border: Border.all(color: gold.withValues(alpha: .5))),
         child: const Row(children: [
           Icon(Icons.verified_user_outlined, size: 18, color: Color(0xFF8f6a35)),
           SizedBox(width: 8),
@@ -112,7 +112,7 @@ class _MarketBodyState extends State<_MarketBody> {
             DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(colors: _g[gi], begin: Alignment.topLeft, end: Alignment.bottomRight))),
             Positioned(top: 8, right: 8, child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-              decoration: BoxDecoration(color: Colors.white.withOpacity(.85), borderRadius: BorderRadius.circular(99)),
+              decoration: BoxDecoration(color: Colors.white.withValues(alpha: .85), borderRadius: BorderRadius.circular(99)),
               child: Text('سایز ${p.size}', style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: brandWine)),
             )),
             Positioned(bottom: 8, left: 8, child: Container(

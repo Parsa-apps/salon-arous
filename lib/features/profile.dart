@@ -63,9 +63,9 @@ class ProfilePage extends StatelessWidget {
         const SizedBox(height: 14),
         Card(
           child: Column(children: [
-            SwitchListTile(value: true, onChanged: (_) {}, title: const Text('رضایت انتشار عکس من (با نام مستعار)', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700)), subtitle: const Text('با هر انتشار: +۴۰ امتیاز', style: TextStyle(fontSize: 11)), activeColor: brandWine),
+            SwitchListTile(value: true, onChanged: (_) {}, title: const Text('رضایت انتشار عکس من (با نام مستعار)', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700)), subtitle: const Text('با هر انتشار: +۴۰ امتیاز', style: TextStyle(fontSize: 11)), activeThumbColor: brandWine),
             const Divider(height: 1, color: cream),
-            SwitchListTile(value: false, onChanged: (_) {}, title: const Text('پیامک یادآوری مسیر عروسی', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700)), subtitle: const Text('نسخه واقعی: /prefs + سرویس پیامک', style: TextStyle(fontSize: 11)), activeColor: brandWine),
+            SwitchListTile(value: false, onChanged: (_) {}, title: const Text('پیامک یادآوری مسیر عروسی', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700)), subtitle: const Text('نسخه واقعی: /prefs + سرویس پیامک', style: TextStyle(fontSize: 11)), activeThumbColor: brandWine),
           ]),
         ),
       ]),

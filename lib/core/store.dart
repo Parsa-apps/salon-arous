@@ -53,7 +53,9 @@ class Store extends ChangeNotifier {
   int get totalMinutes => picked.fold(0, (s, e) => s + e.minutes);
   Service svc(String id) => services.firstWhere((x) => x.id == id);
   Artist? arts(String id) {
-    for (final a in artists) if (a.id == id) return a;
+    for (final a in artists) {
+      if (a.id == id) return a;
+    }
     return null;
   }
 

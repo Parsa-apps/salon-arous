@@ -53,7 +53,7 @@ class RoleGate extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.all(18),
               child: Row(children: [
-                CircleAvatar(backgroundColor: col.withOpacity(.15), foregroundColor: col, radius: 26, child: Icon(ic, size: 26)),
+                CircleAvatar(backgroundColor: col.withValues(alpha: .15), foregroundColor: col, radius: 26, child: Icon(ic, size: 26)),
                 const SizedBox(width: 14),
                 Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(t, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16, color: brandWine)),

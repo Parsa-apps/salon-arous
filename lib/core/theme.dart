@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'models.dart';
 
 /// برند وایت‌لیبل: هنگام بیلد با --dart-define مقدار را عوض کنید
 /// flutter build apk --dart-define=BRAND_NAME="آرا" --dart-define=WINE=0xFF5A162B
@@ -24,12 +23,12 @@ ThemeData appTheme() {
   );
   return base.copyWith(
     textTheme: base.textTheme.apply(bodyColor: const Color(0xFF28191F), displayColor: brandWine),
-    cardTheme: CardTheme(
+    cardTheme: CardThemeData(
       elevation: 0,
       color: paper,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(22),
-        side: BorderSide(color: brandWine.withOpacity(.14)),
+        side: BorderSide(color: brandWine.withValues(alpha: .14)),
       ),
       margin: EdgeInsets.zero,
     ),

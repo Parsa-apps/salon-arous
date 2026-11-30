@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 import '../core/theme.dart';
-import '../core/models.dart';
 
 class GalleryPage extends StatelessWidget {
   const GalleryPage({super.key});
@@ -35,7 +33,7 @@ class GalleryPage extends StatelessWidget {
               borderRadius: BorderRadius.circular(20),
               child: Stack(fit: StackFit.expand, children: [
                 DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(colors: it.$2, begin: Alignment.topLeft, end: Alignment.bottomRight))),
-                Positioned(child: Container(
+                Positioned(right: 10, bottom: 10, child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                   decoration: BoxDecoration(color: const Color(0xCE1C0A12), borderRadius: BorderRadius.circular(12)),
                   child: Row(mainAxisSize: MainAxisSize.min, children: [
@@ -43,7 +41,7 @@ class GalleryPage extends StatelessWidget {
                     const SizedBox(width: 5),
                     Flexible(child: Text(it.$1, style: const TextStyle(color: Colors.white, fontSize: 10.5, fontWeight: FontWeight.w700), maxLines: 1, overflow: TextOverflow.ellipsis)),
                   ]),
-                ), right: 10, bottom: 10),
+                )),
               ]),
             );
           },

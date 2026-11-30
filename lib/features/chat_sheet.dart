@@ -27,7 +27,7 @@ class _ChatSheetState extends State<ChatSheet> {
         decoration: const BoxDecoration(color: Color(0xFFFBF7F1), borderRadius: BorderRadius.vertical(top: Radius.circular(30))),
         child: Column(children: [
           const SizedBox(height: 10),
-          Container(width: 44, height: 4, decoration: BoxDecoration(color: brandWine.withOpacity(.25), borderRadius: BorderRadius.circular(9))),
+          Container(width: 44, height: 4, decoration: BoxDecoration(color: brandWine.withValues(alpha: .25), borderRadius: BorderRadius.circular(9))),
           Padding(
             padding: const EdgeInsets.fromLTRB(18, 12, 18, 4),
             child: Row(children: [
@@ -57,7 +57,7 @@ class _ChatSheetState extends State<ChatSheet> {
                 controller: ctl, textDirection: TextDirection.rtl,
                 decoration: InputDecoration(
                   hintText: 'سوال خود را بپرسید…', filled: true, fillColor: paper,
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(99), borderSide: BorderSide(color: brandWine.withOpacity(.25))),
+                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(99), borderSide: BorderSide(color: brandWine.withValues(alpha: .25))),
                   contentPadding: const EdgeInsets.symmetric(horizontal: 16),
                 ),
                 onSubmitted: (v) => _send(st, v),
@@ -86,7 +86,7 @@ class _ChatSheetState extends State<ChatSheet> {
               bottomLeft: m.fromUser ? Radius.zero : const Radius.circular(18),
               bottomRight: m.fromUser ? const Radius.circular(18) : Radius.zero,
             ),
-            border: Border.all(color: brandWine.withOpacity(.12)),
+            border: Border.all(color: brandWine.withValues(alpha: .12)),
           ),
           child: Text(m.text, style: TextStyle(fontSize: 12.5, height: 1.8, color: m.fromUser ? goldLight : null)),
         ),

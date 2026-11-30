@@ -38,7 +38,7 @@ class _AdminShellState extends State<AdminShell> {
         selectedIndex: tab,
         onDestinationSelected: (i) => setState(() => tab = i),
         backgroundColor: const Color(0xFF160810),
-        indicatorColor: gold.withOpacity(.22),
+        indicatorColor: gold.withValues(alpha: .22),
         labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
         destinations: [
           NavigationDestination(icon: const Icon(Icons.dashboard_outlined, color: Colors.white54), selectedIcon: const Icon(Icons.dashboard, color: goldLight), label: artist ? atitles[0] : titles[0]),
@@ -55,9 +55,9 @@ void _snack(BuildContext c, String t) => ScaffoldMessenger.of(c).showSnackBar(Sn
 Widget _pcard(String title, String value, String delta, IconData ic) => Expanded(
       child: Container(
         padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(gradient: const LinearGradient(colors: [Color(0xFF2E1522), Color(0xFF24101B)]), borderRadius: BorderRadius.circular(18), border: Border.all(color: gold.withOpacity(.25))),
+        decoration: BoxDecoration(gradient: const LinearGradient(colors: [Color(0xFF2E1522), Color(0xFF24101B)]), borderRadius: BorderRadius.circular(18), border: Border.all(color: gold.withValues(alpha: .25))),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Row(children: [Icon(ic, color: gold.withOpacity(.8), size: 18), const SizedBox(width: 6), Flexible(child: Text(title, style: const TextStyle(fontSize: 10.5, color: Color(0xFFB3949E), fontWeight: FontWeight.w600)))]),
+          Row(children: [Icon(ic, color: gold.withValues(alpha: .8), size: 18), const SizedBox(width: 6), Flexible(child: Text(title, style: const TextStyle(fontSize: 10.5, color: Color(0xFFB3949E), fontWeight: FontWeight.w600)))]),
           const SizedBox(height: 8),
           Text(value, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w900, color: Color(0xFFF7E9DA))),
           const SizedBox(height: 4),
@@ -91,7 +91,7 @@ class _DashTab extends StatelessWidget {
           padding: const EdgeInsets.only(bottom: 8),
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-            decoration: BoxDecoration(color: const Color(0xFF2A121F), borderRadius: BorderRadius.circular(16), border: Border.all(color: gold.withOpacity(.15))),
+            decoration: BoxDecoration(color: const Color(0xFF2A121F), borderRadius: BorderRadius.circular(16), border: Border.all(color: gold.withValues(alpha: .15))),
             child: Row(children: [
               CircleAvatar(radius: 14, backgroundColor: brandWine, child: Text(a.name.substring(0, 1), style: const TextStyle(fontSize: 11, color: goldLight))),
               const SizedBox(width: 10),
@@ -130,7 +130,7 @@ class _ShiftTab extends StatelessWidget {
             padding: const EdgeInsets.only(bottom: 10),
             child: Container(
               padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(color: const Color(0xFF2A121F), borderRadius: BorderRadius.circular(18), border: Border.all(color: Color(int.parse(j.barColor.replaceFirst('0x', ''), radix: 16)).withOpacity(.6))),
+              decoration: BoxDecoration(color: const Color(0xFF2A121F), borderRadius: BorderRadius.circular(18), border: Border.all(color: Color(int.parse(j.barColor.replaceFirst('0x', ''), radix: 16)).withValues(alpha: .6))),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Row(children: [
                   Container(width: 10, height: 10, decoration: BoxDecoration(color: Color(int.parse(j.barColor.replaceFirst('0x', ''), radix: 16)), borderRadius: BorderRadius.circular(3))),
@@ -172,7 +172,7 @@ class _IncomeTab extends StatelessWidget {
     return ListView(padding: const EdgeInsets.all(14), children: [
       Container(
         padding: const EdgeInsets.all(20),
-        decoration: BoxDecoration(gradient: const LinearGradient(colors: [Color(0xFF7C2237), Color(0xFF3B0F1D)]), borderRadius: BorderRadius.circular(22), border: Border.all(color: gold.withOpacity(.4))),
+        decoration: BoxDecoration(gradient: const LinearGradient(colors: [Color(0xFF7C2237), Color(0xFF3B0F1D)]), borderRadius: BorderRadius.circular(22), border: Border.all(color: gold.withValues(alpha: .4))),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           const Text('قابل تسویه این هفته', style: TextStyle(fontSize: 11.5, color: Color(0xFFD0A9A0))),
           const SizedBox(height: 6),
@@ -183,7 +183,7 @@ class _IncomeTab extends StatelessWidget {
       ),
       const SizedBox(height: 12),
       Container(
-        decoration: BoxDecoration(color: const Color(0xFF2A121F), borderRadius: BorderRadius.circular(16), border: Border.all(color: gold.withOpacity(.15))),
+        decoration: BoxDecoration(color: const Color(0xFF2A121F), borderRadius: BorderRadius.circular(16), border: Border.all(color: gold.withValues(alpha: .15))),
         child: Column(children: [
           for (final r in [['پکیج عروس قربانی', '+۵٬۷۶۰٬۰۰۰'], ['میکاپ مجلسی زارع', '+۲٬۰۱۵٬۰۰۰'], ['ترمیم شب مراسم', '+۱٬۶۲۵٬۰۰۰'], ['هدیه معرفی مشتری', '+۲۴۰٬۰۰۰']])
             Padding(
@@ -228,9 +228,9 @@ class _Row2 extends StatelessWidget {
         padding: const EdgeInsets.only(bottom: 10),
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
-          decoration: BoxDecoration(color: const Color(0xFF2A121F), borderRadius: BorderRadius.circular(16), border: Border.all(color: low ? const Color(0xFF94485E) : gold.withOpacity(.12))),
+          decoration: BoxDecoration(color: const Color(0xFF2A121F), borderRadius: BorderRadius.circular(16), border: Border.all(color: low ? const Color(0xFF94485E) : gold.withValues(alpha: .12))),
           child: Row(children: [
-            Icon(ic, color: low ? Colors.orangeAccent : gold.withOpacity(.7), size: 20),
+            Icon(ic, color: low ? Colors.orangeAccent : gold.withValues(alpha: .7), size: 20),
             const SizedBox(width: 11),
             Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(t, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Color(0xFFEADFE4))),

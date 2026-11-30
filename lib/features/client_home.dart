@@ -4,6 +4,7 @@ import '../core/theme.dart';
 import '../core/store.dart';
 import '../core/models.dart';
 import 'booking.dart';
+import 'marketplace.dart';
 import 'chat_sheet.dart';
 import 'journey.dart';
 
@@ -19,7 +20,7 @@ class _ClientShellState extends State<ClientShell> {
   int tab = 0;
   @override
   Widget build(BuildContext context) {
-    final pages = [const HomePage(), const BookingTab(), const Center(child: Text('گالری — از همین‌جا با انیمیشن باز می‌شود', textDirection: TextDirection.rtl)), const MarketTab(), const Center(child: Text('پروفایل — از تب باز می‌شود', textDirection: TextDirection.rtl))];
+    final pages = [const HomePage(), const BookingTab(), const Center(child: Text('گالری — صفحه GalleryPage را از routes باز کنید', textDirection: TextDirection.rtl)), const MarketTab(), const Center(child: Text('پروفایل — از دکمه پایین باز کنید', textDirection: TextDirection.rtl))];
     return Scaffold(
       body: IndexedStack(index: tab, children: pages),
       floatingActionButton: Padding(
@@ -79,8 +80,8 @@ class HomePage extends StatelessWidget {
             child: ListTile(
                 contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 leading: const CircleAvatar(backgroundColor: cream, foregroundColor: brandWine, child: Icon(Icons.card_giftcard)),
-                title: Text(st.svc('pkg')!.name, style: const TextStyle(fontWeight: FontWeight.w800)),
-                subtitle: Text(st.svc('pkg')!.desc, style: const TextStyle(fontSize: 12)),
+                title: Text(st.svc('pkg').name, style: const TextStyle(fontWeight: FontWeight.w800)),
+                subtitle: Text(st.svc('pkg').desc, style: const TextStyle(fontSize: 12)),
                 trailing: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.end, children: [
                   Text(fa(12064000), style: const TextStyle(fontWeight: FontWeight.w900, color: brandWine)),
                   const Text('تومان · ۱۸۰ دقیقه', style: TextStyle(fontSize: 9.5, color: Color(0xFF8f6a35))),
@@ -109,7 +110,7 @@ class HomePage extends StatelessWidget {
                       const Spacer(),
                       Text(a.name, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13)),
                       Text(a.role, style: const TextStyle(fontSize: 11, color: inkSoft)),
-                      Text('امتیاز ${fa(a.rating.toInt())} · ${fa(a.reviews)} نظر', style: const TextStyle(fontSize: 10, color: Color(0xFF8f6a35))),
+                      Text('امتیاز ${fa(a.rating)} · ${fa(a.reviews)} نظر', style: const TextStyle(fontSize: 10, color: Color(0xFF8f6a35))),
                     ]),
                   ),
                 ),
@@ -160,6 +161,7 @@ class HomePage extends StatelessWidget {
                 icon: const Icon(Icons.auto_awesome, size: 18),
                 label: const Text('دستیار آرا'),
                 style: FilledButton.styleFrom(backgroundColor: cream, foregroundColor: brandWine),
+                // REAL: بازکردن صفحه AR (تست موی مجازی) با دوربین
               ),
             ),
             const SizedBox(width: 12),

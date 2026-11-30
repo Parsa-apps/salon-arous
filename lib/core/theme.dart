@@ -24,7 +24,7 @@ ThemeData appTheme() {
   );
   return base.copyWith(
     textTheme: base.textTheme.apply(bodyColor: const Color(0xFF28191F), displayColor: brandWine),
-    cardTheme: CardThemeData(
+    cardTheme: CardTheme(
       elevation: 0,
       color: paper,
       shape: RoundedRectangleBorder(

@@ -4,7 +4,8 @@ import '../core/theme.dart';
 import '../core/store.dart';
 import '../core/models.dart';
 
-/// مارکت‌پلیس: اجاره لباس/اکسسوری + فروش مواد. مدل درآمد: کمیسیون هر تراکنش.
+/// مارکت‌پلیس: اجاره لباس/اکسسوری + فروش مواد انبار.
+/// مدل درآمدی: کمیسیون هر تراکنش + اجاره‌های تکراری بعد از هر عروسی.
 class MarketTab extends StatelessWidget {
   const MarketTab({super.key});
   @override
@@ -36,7 +37,8 @@ class _MarketBodyState extends State<_MarketBody> {
     return Column(children: [
       Padding(
         padding: const EdgeInsets.fromLTRB(18, 6, 18, 10),
-        child: Wrap(spacing: 7, children: [
+        child:
+            Wrap(spacing: 7, children: [
           for (final c in [['all', 'همه'], ['dress', 'لباس'], ['accessory', 'اکسسوری'], ['makeup', 'پک میکاپ']])
             ChoiceChip(
               label: Text(c[1], style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
@@ -44,7 +46,7 @@ class _MarketBodyState extends State<_MarketBody> {
               onSelected: (_) => setState(() => cat = c[0]),
               backgroundColor: paper, selectedColor: brandWine,
               labelStyle: TextStyle(color: cat == c[0] ? goldLight : null),
-              shape: const RoundedRectangleBorder(side: BorderSide(color: brandWine)),
+              shape: const RoundedRectangleBorder(side: BorderSide(color: brandWine, width: 0)),
             ),
         ]),
       ),
@@ -55,7 +57,7 @@ class _MarketBodyState extends State<_MarketBody> {
         child: const Row(children: [
           Icon(Icons.verified_user_outlined, size: 18, color: Color(0xFF8f6a35)),
           SizedBox(width: 8),
-          Expanded(child: Text('تأیید فروشنده + بیمه اجاره ۲٪ (هزینه با فروشنده) + پرو سایز در سالن', style: TextStyle(fontSize: 11, height: 1.7, color: Color(0xFF5d4a2b)))),
+          Expanded(child: Text('تأیید فروشنده + بیمه اجاره ۲٪ + پرو سایز در سالن قبل از تحویل', style: TextStyle(fontSize: 11, height: 1.7, color: Color(0xFF5d4a2b)))),
         ]),
       ),
       Expanded(
@@ -66,6 +68,7 @@ class _MarketBodyState extends State<_MarketBody> {
           itemBuilder: (_, i) => _prod(context, st, list[i]),
         ),
       ),
+      // نوار سبد خرید
       if (st.cart.isNotEmpty)
         Material(
           color: Colors.transparent,
@@ -107,15 +110,15 @@ class _MarketBodyState extends State<_MarketBody> {
         Expanded(
           child: Stack(fit: StackFit.expand, children: [
             DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(colors: _g[gi], begin: Alignment.topLeft, end: Alignment.bottomRight))),
-            PositionedDirectionality(direction: TextDirection.rtl, top: 8, right: 8, child: Container(
+            Positioned(top: 8, right: 8, child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               decoration: BoxDecoration(color: Colors.white.withOpacity(.85), borderRadius: BorderRadius.circular(99)),
               child: Text('سایز ${p.size}', style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: brandWine)),
             )),
-            PositionedDirectionality(direction: TextDirection.rtl, bottom: 8, left: 8, child: Container(
+            Positioned(bottom: 8, left: 8, child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               decoration: BoxDecoration(color: const Color(0xCE1C0A12), borderRadius: BorderRadius.circular(99)),
-              child: Text('کمیسیون ${fa(p.commissionPercent)}٪', style: const TextStyle(fontSize: 9.5, color: goldLight)),
+              child: Text('کمیسیون سالن ${fa(p.commissionPercent)}٪', style: const TextStyle(fontSize: 9.5, color: goldLight)),
             )),
           ]),
         ),
@@ -128,6 +131,7 @@ class _MarketBodyState extends State<_MarketBody> {
             const SizedBox(height: 6),
             Row(children: [
               Expanded(child: Text(fa(p.rentPrice), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w900, color: brandWine))),
+              const Text('/ شب', style: TextStyle(fontSize: 9.5, color: inkSoft)),
               SizedBox(
                 height: 32, width: 34,
                 child: FilledButton(
@@ -144,14 +148,14 @@ class _MarketBodyState extends State<_MarketBody> {
   }
 
   void _checkout(BuildContext c, Store st) {
-    // REAL: /orders/create → درگاه → فاکتور PDF + پیامک زمان پرو
+    // REAL: /orders/create → درگاه → فاکتور PDF + پیامک پرو
     showDialog(context: c, builder: (_) => AlertDialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
       title: const Text('تکمیل اجاره 🛍️', style: TextStyle(color: brandWine)),
-      content: Text('اجاره: ${faPrice(st.cartTotal)}\nخدمات پرو و شست‌وشو: رایگان\nکمیسیون توزیع‌شده: ${faPrice(st.marketCommission)}', style: const TextStyle(height: 2.1, fontSize: 13)),
+      content: Text('اجاره: ${faPrice(st.cartTotal)}\nخدمات پرو + شست‌وشو: رایگان (سالن)\nکمیسیون توزیع‌شده: ${faPrice(st.marketCommission)}', style: const TextStyle(height: 2.1, fontSize: 13)),
       actions: [
         TextButton(onPressed: () => Navigator.pop(c), child: const Text('انصراف')),
-        FilledButton(onPressed: () { st.removeCart(st.cart.first); Navigator.pop(c); ScaffoldMessenger.of(c).showSnackBar(const SnackBar(content: Text('اجاره نهایی شد — پیامک زمان تحویل ارسال می‌شود'))); }, child: const Text('پرداخت')),
+        FilledButton(onPressed: () { st.cart.clear(); Navigator.pop(c); ScaffoldMessenger.of(c).showSnackBar(const SnackBar(content: Text('رزرو پرو و اجاره نهایی شد — پیامک زمان تحویل ارسال می‌شود'))); }, child: const Text('پرداخت')),
       ],
     ));
   }

@@ -4,7 +4,8 @@ import '../core/theme.dart';
 import '../core/store.dart';
 import '../core/models.dart';
 
-/// پنل مدیر/هنرمند روی موبایل — نسخه سبک‌شده پنل وب. نقش‌ها ایزوله (RBAC سمت سرور).
+/// پنل مدیر/هنرمند روی موبایل — نسخه سبک‌شده پنل وب.
+/// نقش‌ها ایزوله‌اند: artist فقط شیفت/درآمد/گالری خود را می‌بیند (RBAC سمت سرور).
 class AdminShell extends StatefulWidget {
   final bool roleArtist;
   const AdminShell({super.key, this.roleArtist = false});
@@ -21,8 +22,8 @@ class _AdminShellState extends State<AdminShell> {
     final tabs = artist
         ? [const _ShiftTab(), const _IncomeTab(), const _WorksTab()]
         : [const _DashTab(), const _ShiftTab(), const _StockTab()];
-    const titles = ['داشبورد', 'امروز', 'انبار'];
-    const atitles = ['شیفت من', 'درآمد', 'نمونه‌کارها'];
+    const titles = ['داشبورد', 'نوبت‌ها', 'انبار'];
+    const atitles = ['شیفت من', 'درآمد', 'نمونه‌کار'];
     return Scaffold(
       backgroundColor: surfaceDark,
       appBar: AppBar(
@@ -78,9 +79,9 @@ class _DashTab extends StatelessWidget {
       ]),
       const SizedBox(height: 10),
       Row(children: [
-        _pcard('رزرو از اپ', fa(27), '۶۲٪ غیراینستاگرامی', Icons.phone_android_rounded),
+        _pcard('رزرو از اپ', fa(27), '۶۲٪ غیراینستا', Icons.phone_android_rounded),
         const SizedBox(width: 10),
-        _pcard('نرخ no-show', '${fa(4)}٪', 'قبلی ۱۸٪ ← بیعانه', Icons.block_rounded),
+        _pcard('نرخ no-show', '${fa(4)}٪', 'قبلی ۱۸ ← بیعانه', Icons.block_rounded),
       ]),
       const SizedBox(height: 18),
       const Text('کمیسیون امروز (خودکار)', style: TextStyle(color: goldLight, fontWeight: FontWeight.w800, fontSize: 13.5)),
@@ -129,26 +130,23 @@ class _ShiftTab extends StatelessWidget {
             padding: const EdgeInsets.only(bottom: 10),
             child: Container(
               padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(color: const Color(0xFF2A121F), borderRadius: BorderRadius.circular(18), border: Border.all(color: Color(int.parse(j.barColor.substring(2), radix: 16)).withOpacity(.6))),
+              decoration: BoxDecoration(color: const Color(0xFF2A121F), borderRadius: BorderRadius.circular(18), border: Border.all(color: Color(int.parse(j.barColor.replaceFirst('0x', ''), radix: 16)).withOpacity(.6))),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Row(children: [
-                  Container(width: 10, height: 10, decoration: BoxDecoration(color: Color(int.parse(j.barColor.substring(2), radix: 16)), borderRadius: BorderRadius.circular(3))),
+                  Container(width: 10, height: 10, decoration: BoxDecoration(color: Color(int.parse(j.barColor.replaceFirst('0x', ''), radix: 16)), borderRadius: BorderRadius.circular(3))),
                   const SizedBox(width: 8),
-                  Flexible(child: Text('${fa(9 + j.startHour)}:۰۰ — ${j.serviceName}', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13, color: Color(0xFFF7E9DA)))),
-                  const SizedBox(width: 6),
-                  Text('${fa(j.minutes)} دقیقه', style: const TextStyle(fontSize: 11, color: Color(0xFFA98D97))),
+                  Expanded(child: Text('${fa(9 + j.startHour)}:۰۰ — ${j.serviceName}', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13, color: Color(0xFFF7E9DA)))),
+                  Text('${fa(j.minutes)}د', style: const TextStyle(fontSize: 11, color: Color(0xFFA98D97))),
                 ]),
                 const SizedBox(height: 6),
                 Row(children: [
                   Text('مشتری: ${j.clientId}', style: const TextStyle(fontSize: 11.5, color: Color(0xFFB3949E))),
                   const Spacer(),
-                  ActionChip(visualDensity: VisualDensity.compact,
-                      label: const Text('شروع', style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700)),
+                  ActionChip(visualDensity: VisualDensity.compact, label: const Text('شروع', style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700)),
                       backgroundColor: const Color(0xFF3A1B28), shape: const RoundedRectangleBorder(side: BorderSide(color: gold, width: 0)),
-                      onPressed: () => _snack(context, 'زمان شروع ثبت شد')),
+                      onPressed: () => _snack(context, 'زمان شروع ثبت شد — گزارش‌گیری کمیسیون دقیق')),
                   const SizedBox(width: 6),
-                  ActionChip(visualDensity: VisualDensity.compact, avatar: const Icon(Icons.done_all, size: 14, color: goldLight),
-                      label: const Text('اتمام', style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700)),
+                  ActionChip(visualDensity: VisualDensity.compact, avatar: const Icon(Icons.done_all, size: 14, color: goldLight), label: const Text('اتمام', style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700)),
                       backgroundColor: const Color(0xFF3A1B28), shape: const RoundedRectangleBorder(side: BorderSide(color: gold, width: 0)),
                       onPressed: () => _snack(context, 'نوبت تکمیل شد؛ کمیسیون نهایی شد')),
                 ]),
@@ -157,7 +155,7 @@ class _ShiftTab extends StatelessWidget {
           ),
         OutlinedButton.icon(
           style: OutlinedButton.styleFrom(foregroundColor: goldLight, side: const BorderSide(color: gold, width: .6), shape: const StadiumBorder()),
-          onPressed: () => _snack(context, 'درخواست مرخصی ثبت شد (در انتظار تأیید مالک)'),
+          onPressed: () => _snack(context, 'درخواست مرخصی فردا ثبت شد (در انتظار تأیید مالک)'),
           icon: const Icon(Icons.beach_access_outlined, size: 16),
           label: const Text('ثبت نوبت / مرخصی'),
         ),
@@ -178,7 +176,7 @@ class _IncomeTab extends StatelessWidget {
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           const Text('قابل تسویه این هفته', style: TextStyle(fontSize: 11.5, color: Color(0xFFD0A9A0))),
           const SizedBox(height: 6),
-          const Text('۹٬۴۰۰٬۰۰۰ تومان', style: TextStyle(fontSize: 26, fontWeight: FontWeight.w900, color: Color(0xFFF7E9DA))),
+          Text(faPrice(9400000), style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w900, color: Color(0xFFF7E9DA))),
           const SizedBox(height: 4),
           Text('کمیسیون ${fa(st.artists.first.commissionPercent)}٪ از ۱۳ سرویس اجراشده', style: const TextStyle(fontSize: 11, color: Color(0xFFD0A9A0))),
         ]),
@@ -199,7 +197,7 @@ class _IncomeTab extends StatelessWidget {
       ),
       const SizedBox(height: 14),
       Row(children: [
-        Expanded(child: OutlinedButton(onPressed: () => _snack(context, 'درخواست تسویه زودتر ارسال شد — تأیید مالک لازم است'), style: OutlinedButton.styleFrom(foregroundColor: goldLight, side: const BorderSide(color: gold, width: .6), shape: const StadiumBorder()), child: const Text('تسویه زودتر', style: TextStyle(fontSize: 12)))),
+        Expanded(child: OutlinedButton(onPressed: () => _snack(context, 'درخواست تسویه زودتر ارسال شد'), style: OutlinedButton.styleFrom(foregroundColor: goldLight, side: const BorderSide(color: gold, width: .6), shape: const StadiumBorder()), child: const Text('تسویه زودتر', style: TextStyle(fontSize: 12)))),
         const SizedBox(width: 10),
         Expanded(child: FilledButton(onPressed: () => _snack(context, 'فیش ماهانه PDF ساخته و ارسال شد'), style: FilledButton.styleFrom(shape: const StadiumBorder()), child: const Text('فیش این ماه', style: TextStyle(fontSize: 12)))),
       ]),
@@ -220,7 +218,10 @@ class _StockTab extends StatelessWidget {
 }
 
 class _Row2 extends StatelessWidget {
-  final IconData ic; final String t; final String s; final bool low;
+  final IconData ic;
+  final String t;
+  final String s;
+  final bool low;
   const _Row2(this.ic, this.t, this.s, this.low);
   @override
   Widget build(BuildContext context) => Padding(
@@ -244,7 +245,6 @@ class _Row2 extends StatelessWidget {
 
 class _WorksTab extends StatelessWidget {
   const _WorksTab();
-  static const _c = [Color(0xFF7C2237), Color(0xFF2A121C)];
   static const _t = ['میکاپ عروس', 'شینیون مروارید', 'بالیاژ', 'ژلیش'];
   @override
   Widget build(BuildContext context) => GridView.builder(
@@ -252,14 +252,15 @@ class _WorksTab extends StatelessWidget {
         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 2, mainAxisSpacing: 12, crossAxisSpacing: 12, childAspectRatio: .82),
         itemCount: 5,
         itemBuilder: (_, i) => i == 0
-            ? OutlinedButton.icon(style: OutlinedButton.styleFrom(
-                foregroundColor: goldLight, side: const BorderSide(color: gold, width: 1.4), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18))),
-                onPressed: () => _snack(context, 'انتخاب از گالری گوشی — پس از آپلود، وضعیت «بررسی مالک»'),
-                icon: const Icon(Icons.add_a_photo_rounded), label: const Text('آپلود نمونه‌کار'))
+            ? OutlinedButton.icon(
+                style: OutlinedButton.styleFrom(foregroundColor: goldLight, side: const BorderSide(color: gold, width: 1.4), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18))),
+                onPressed: () => _snack(context, 'انتخاب از گالری گوشی — بعد از آپلود، وضعیت «بررسی مالک» می‌شود'),
+                icon: const Icon(Icons.add_a_photo_rounded),
+                label: const Text('آپلود نمونه‌کار'))
             : Container(
-                decoration: BoxDecoration(borderRadius: BorderRadius.circular(18), gradient: const LinearGradient(colors: _c, begin: Alignment.topLeft, end: Alignment.bottomRight)),
+                decoration: BoxDecoration(borderRadius: BorderRadius.circular(18), gradient: const LinearGradient(colors: [Color(0xFF7C2237), Color(0xFF2A121C)])),
                 child: Stack(children: [
-                  PositionedDirectionality(direction: TextDirection.rtl, bottom: 8, right: 8, child: Text(_t[i - 1], style: const TextStyle(color: goldLight, fontSize: 10.5, fontWeight: FontWeight.w700))),
+                  Positioned(bottom: 8, right: 8, child: Text(_t[i - 1], style: const TextStyle(color: goldLight, fontSize: 10.5, fontWeight: FontWeight.w700))),
                 ]),
               ),
       );

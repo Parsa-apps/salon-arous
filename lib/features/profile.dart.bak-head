@@ -1,0 +1,7 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../core/theme.dart';
+import '../core/store.dart';
+import '../core/models.dart';
+
+class ProfilePage extends StatelessWidget {

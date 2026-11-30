@@ -51,7 +51,7 @@ class Store extends ChangeNotifier {
   double get discounted => (total * (total >= 18000000 ? .90 : .95));
   int get total => picked.fold(0, (s, e) => s + e.price);
   int get totalMinutes => picked.fold(0, (s, e) => s + e.minutes);
-  Service? svc(String id) => services.firstWhere((s) => s.id == id);
+  Service svc(String id) => services.firstWhere((x) => x.id == id);
   Artist? arts(String id) {
     for (final a in artists) if (a.id == id) return a;
     return null;
@@ -96,7 +96,7 @@ class Store extends ChangeNotifier {
   void addCart(Product p) { cart.add(p); notifyListeners(); }
   void removeCart(Product p) { cart.remove(p); notifyListeners(); }
 
-  // ---------- چت‌باتر (قاعدمحور; در نسخه واقعی: LLM + بافت رزروها) ----------
+  // ---------- چت‌باتر (قاعدمحور؛ در نسخه واقعی: LLM + بافت رزروها) ----------
   final chat = <ChatMsg>[ChatMsg(false, 'سلام مریم جان 🌸 من «آرا» هستم، دستیار سالن. از قیمت پکیج تا رزرو لغو — در خدمتم.')];
   void send(String text) {
     chat.add(ChatMsg(true, text));

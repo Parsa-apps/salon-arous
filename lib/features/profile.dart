@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../core/theme.dart';
-import '../core/store.dart';
 import '../core/models.dart';
 
 class ProfilePage extends StatelessWidget {
@@ -24,7 +23,7 @@ class ProfilePage extends StatelessWidget {
                 SizedBox(height: 3),
                 Text('عروس ۱۸ فروردین · کد ۴۱۰۲ · عضو نقره‌ای', style: TextStyle(fontSize: 11.5, color: inkSoft)),
               ])),
-              OutlinedButton(onPressed: () {}, style: OutlinedButton.styleFrom(side: const BorderSide(color: gold), shape: const StadiumBorder()), child: const Icon(Icons.edit_outlined, size: 18, color: brandWine))),
+              OutlinedButton(onPressed: () {}, style: OutlinedButton.styleFrom(side: const BorderSide(color: gold), shape: const StadiumBorder()), child: const Icon(Icons.edit_outlined, size: 18, color: brandWine)),
             ]),
           ),
         ),
@@ -39,7 +38,7 @@ class ProfilePage extends StatelessWidget {
               child: ListTile(
                 contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                 leading: const CircleAvatar(backgroundColor: cream, foregroundColor: brandWine, child: Icon(Icons.event_available)),
-                title: Text('${st.svc(b.serviceIds.split("+").first)!.name} · ${st.arts(b.artistId)?.name ?? 'سالن'}', style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800)),
+                title: Text('${st.svc(b.serviceIds.split("+").first).name} · ${st.arts(b.artistId)?.name ?? 'سالن'}', style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800)),
                 subtitle: Text('${b.dayLabel} · ساعت ${b.time} · ${faPrice(b.price)}', style: const TextStyle(fontSize: 11.5)),
                 trailing: PopupMenuButton<String>(
                   color: paper,

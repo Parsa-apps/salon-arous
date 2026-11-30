@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../core/theme.dart';
 import '../core/models.dart';
 
@@ -22,11 +23,8 @@ class GalleryPage extends StatelessWidget {
         SizedBox(height: 44, child: ListView.separated(
           scrollDirection: Axis.horizontal, padding: const EdgeInsets.symmetric(horizontal: 18),
           itemCount: cats.length, separatorBuilder: (_, __) => const SizedBox(width: 8),
-          itemBuilder: (_, i) => Padding(
-            padding: const EdgeInsets.only(left: 8),
-            child: ChoiceChip(selected: i == 0, onSelected: (_) {}, label: Text(cats[i], style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700)),
-                backgroundColor: paper, selectedColor: brandWine, shape: const RoundedRectangleBorder()),
-          ),
+          itemBuilder: (_, i) => ChoiceChip(selected: i == 0, onSelected: (_) {}, label: Text(cats[i], style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700)),
+              backgroundColor: paper, selectedColor: brandWine, shape: const RoundedRectangleBorder(side: BorderSide(color: brandWine, width: 0))),
         )),
         Expanded(child: GridView.builder(
           padding: const EdgeInsets.all(18), gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 2, mainAxisSpacing: 12, crossAxisSpacing: 12, childAspectRatio: .78),
@@ -37,15 +35,15 @@ class GalleryPage extends StatelessWidget {
               borderRadius: BorderRadius.circular(20),
               child: Stack(fit: StackFit.expand, children: [
                 DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(colors: it.$2, begin: Alignment.topLeft, end: Alignment.bottomRight))),
-                PositionedDirectionality(direction: TextDirection.rtl, child: Container(
+                Positioned(child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                   decoration: BoxDecoration(color: const Color(0xCE1C0A12), borderRadius: BorderRadius.circular(12)),
                   child: Row(mainAxisSize: MainAxisSize.min, children: [
                     const Icon(Icons.verified, color: goldLight, size: 14),
                     const SizedBox(width: 5),
-                    Flexible(child: Text(it.$1, style: const TextStyle(color: Colors.white, fontSize: 10.5, fontWeight: FontWeight.w700), overflow: TextOverflow.ellipsis)),
+                    Flexible(child: Text(it.$1, style: const TextStyle(color: Colors.white, fontSize: 10.5, fontWeight: FontWeight.w700), maxLines: 1, overflow: TextOverflow.ellipsis)),
                   ]),
-                ), end: 10, bottom: 10),
+                ), right: 10, bottom: 10),
               ]),
             );
           },
